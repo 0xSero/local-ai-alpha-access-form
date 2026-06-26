@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Local AI Alpha Access Form</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f7f8fa;
+      color: #111827;
+      line-height: 1.5;
+    }
+    .page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 20px;
+    }
+    .card {
+      width: 100%;
+      max-width: 720px;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(17, 24, 39, 0.08);
+      padding: 36px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 30px;
+      letter-spacing: -0.03em;
+    }
+    .intro {
+      margin: 0 0 28px;
+      color: #4b5563;
+    }
+    fieldset {
+      border: 0;
+      padding: 0;
+      margin: 0 0 28px;
+    }
+    legend {
+      font-weight: 700;
+      font-size: 17px;
+      margin-bottom: 12px;
+    }
+    .options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    label.option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 46px;
+      padding: 12px 14px;
+      border: 1px solid #d1d5db;
+      border-radius: 12px;
+      background: #fff;
+      cursor: pointer;
+    }
+    label.option:hover { border-color: #6b7280; }
+    input[type="checkbox"], input[type="radio"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #111827;
+      flex: 0 0 auto;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .field label {
+      display: block;
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+    .field input {
+      width: 100%;
+      border: 1px solid #d1d5db;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 16px;
+    }
+    .field input:focus {
+      outline: none;
+      border-color: #111827;
+      box-shadow: 0 0 0 3px rgba(17,24,39,0.12);
+    }
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 8px;
+    }
+    button {
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      background: #111827;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 13px 22px;
+      cursor: pointer;
+    }
+    button:hover { background: #000; }
+    .note {
+      margin: 0;
+      color: #6b7280;
+      font-size: 14px;
+    }
+    @media (max-width: 640px) {
+      .card { padding: 26px 20px; }
+      .options, .row { grid-template-columns: 1fr; }
+      h1 { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <form class="card" action="https://formspree.io/f/mwvdlzjp" method="POST">
+      <h1>Local AI Alpha Access</h1>
+      <p class="intro">Tell us about your self-hosting setup.</p>
+
+      <div class="row">
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" autocomplete="name" />
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required />
+        </div>
+      </div>
+
+      <fieldset>
+        <legend>1. What hardware do you have? Select all that apply.</legend>
+        <div class="options">
+          <label class="option"><input type="checkbox" name="hardware[]" value="DGX Spark" /> DGX Spark</label>
+          <label class="option"><input type="checkbox" name="hardware[]" value="MacBook 128GB" /> MacBook 128GB</label>
+          <label class="option"><input type="checkbox" name="hardware[]" value="Mac Ultra" /> Mac Ultra</label>
+          <label class="option"><input type="checkbox" name="hardware[]" value="Mac Mini" /> Mac Mini</label>
+          <label class="option"><input type="checkbox" name="hardware[]" value="RTX Pro 6000" /> RTX Pro 6000</label>
+          <label class="option"><input type="checkbox" name="hardware[]" value="RTX 5090" /> RTX 5090</label>
+          <label class="option"><input type="checkbox" name="hardware[]" value="RTX 3090" /> RTX 3090</label>
+          <label class="option"><input type="checkbox" name="hardware[]" value="None" /> None</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>2. Have you used self-hosting software? Select all that apply.</legend>
+        <div class="options">
+          <label class="option"><input type="checkbox" name="self_hosting_software[]" value="OMLX" /> OMLX</label>
+          <label class="option"><input type="checkbox" name="self_hosting_software[]" value="LM Studio" /> LM Studio</label>
+          <label class="option"><input type="checkbox" name="self_hosting_software[]" value="Ollama" /> Ollama</label>
+          <label class="option"><input type="checkbox" name="self_hosting_software[]" value="vLLM" /> vLLM</label>
+          <label class="option"><input type="checkbox" name="self_hosting_software[]" value="SGLang" /> SGLang</label>
+          <label class="option"><input type="checkbox" name="self_hosting_software[]" value="None" /> None</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>3. Are you willing to jump on a demo call?</legend>
+        <div class="options">
+          <label class="option"><input type="radio" name="demo_call" value="Yes" required /> Yes</label>
+          <label class="option"><input type="radio" name="demo_call" value="No" required /> No</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>4. Why are you self-hosting? Select all that apply.</legend>
+        <div class="options">
+          <label class="option"><input type="checkbox" name="self_hosting_reason[]" value="Personal use" /> Personal use</label>
+          <label class="option"><input type="checkbox" name="self_hosting_reason[]" value="Company use" /> Company use</label>
+          <label class="option"><input type="checkbox" name="self_hosting_reason[]" value="Privacy" /> Privacy</label>
+          <label class="option"><input type="checkbox" name="self_hosting_reason[]" value="Cost" /> Cost</label>
+        </div>
+      </fieldset>
+
+      <input type="hidden" name="_subject" value="New Local AI Alpha Access response" />
+
+      <div class="actions">
+        <button type="submit">Submit</button>
+        <p class="note">Responses are sent through Formspree.</p>
+      </div>
+    </form>
+  </main>
+</body>
+</html>
